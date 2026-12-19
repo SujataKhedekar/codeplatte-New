@@ -116,7 +116,7 @@
 }
 
 @utility text-mega {
-  font-size: clamp(3.4rem, min(14.2vw, 15.5vh), 16.5rem);
+  font-size: clamp(3.4rem, min(14.2vw, 17vh), 16.5rem);
 }
 @utility text-giant {
   font-size: clamp(3rem, 10vw, 11rem);
