@@ -28,7 +28,7 @@ export function Manifesto() {
   return (
     <section aria-labelledby="intro-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel index="CP—01" className="mb-10 md:mb-16">
+        <SectionLabel className="mb-10 md:mb-16">
           Who we are
         </SectionLabel>
         <h2 id="intro-title" className="sr-only">
@@ -37,8 +37,8 @@ export function Manifesto() {
 
         <ScrubText className="font-display-wide text-big max-w-[18ch] md:max-w-[22ch]">
           <Words text="Code Palette is a creative digital agency where" />
-          <span className="w font-accent text-signal">strategy, </span>
-          <span className="w font-accent text-iris">design </span>
+          <span className="w font-accent text-signal-deep">strategy, </span>
+          <span className="w font-accent text-iris-deep">design </span>
           <Words text="and" />
           <span className="w font-accent text-cobalt">technology </span>
           <Words text="share one table. We mix the brand, build the product and grow the audience, so nothing gets lost in the handoff." />

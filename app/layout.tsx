@@ -13,6 +13,7 @@ import { Analytics } from "@/components/layout/Analytics";
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
+  // Both axes are load-bearing: opsz gives the display its tight, high-contrast cut, wdth the condensing.
   axes: ["opsz", "wdth"],
   display: "swap",
 });

@@ -9,7 +9,9 @@
 export const site = {
   name: "Code Palette",
   legalName: "Code Palette",
-  url: "https://codepalette.co.in",
+  // Canonical production origin (www). The apex redirects here at the Vercel
+  // domain level; the app itself issues no host redirects, by design.
+  url: "https://www.codepalette.co.in",
   tagline: "360° Creative Digital Marketing Agency",
   description:
     "Code Palette is a creative digital agency in Mumbai. We design and build brands, websites and apps, and grow them with SEO and performance marketing.",
@@ -159,22 +161,72 @@ export const services: Service[] = [
 /* Names are matched to the artwork in each file.                      */
 /* ------------------------------------------------------------------ */
 
-export type Client = { name: string; logo: string };
+/**
+ * `w`/`h`: the image's real pixel size, used to cap how far a small logo is
+ * enlarged (so it never renders blurry). `tone: "light"` marks white/very
+ * light artwork that needs a dark ground to be seen; `tone: "faint"` marks pale
+ * artwork on a transparent ground that needs darkening to read.
+ */
+export type Client = {
+  name: string;
+  logo: string;
+  w: number;
+  h: number;
+  tone?: "light" | "faint";
+  /** false = brand name not yet confirmed: shown as a logo only, never as text. */
+  named?: boolean;
+};
+
+const c = (name: string, file: string, w: number, h: number, tone?: Client["tone"]): Client => ({
+  name,
+  logo: `/img/logo/clients/${file}.png`,
+  w,
+  h,
+  tone,
+});
 
 export const clients: Client[] = [
-  { name: "Dastoor Glass Toughening", logo: "/img/logo/1.png" },
-  { name: "Arabian Petroleum Ltd.", logo: "/img/logo/14.png" },
-  { name: "Knotting Bells", logo: "/img/logo/15.png" },
-  { name: "Vijmax Films", logo: "/img/logo/16.png" },
-  { name: "FemiSafe", logo: "/img/logo/17.png" },
-  { name: "Pynk", logo: "/img/logo/18.png" },
-  { name: "Quality Group", logo: "/img/logo/19.png" },
-  { name: "Skya Transdermic", logo: "/img/logo/20.png" },
-  { name: "Better Eat", logo: "/img/logo/3.png" },
-  { name: "Bohomira", logo: "/img/logo/4.png" },
-  { name: "Dosti Westcounty", logo: "/img/logo/5.png" },
-  { name: "Glopetra", logo: "/img/logo/6.png" },
-  { name: "Glamacious", logo: "/img/logo/7.png" },
+  { name: "Dastoor Glass Toughening", logo: "/img/logo/1.png", w: 200, h: 100 },
+  { name: "Arabian Petroleum Ltd.", logo: "/img/logo/14.png", w: 200, h: 100 },
+  { name: "Knotting Bells", logo: "/img/logo/15.png", w: 200, h: 100 },
+  { name: "Vijmax Films", logo: "/img/logo/16.png", w: 200, h: 100 },
+  { name: "FemiSafe", logo: "/img/logo/17.png", w: 200, h: 100 },
+  { name: "Pynk", logo: "/img/logo/18.png", w: 200, h: 100 },
+  { name: "Quality Group", logo: "/img/logo/19.png", w: 200, h: 100 },
+  { name: "Skya Transdermic", logo: "/img/logo/20.png", w: 200, h: 100 },
+  { name: "Better Eat", logo: "/img/logo/3.png", w: 200, h: 100 },
+  { name: "Bohomira", logo: "/img/logo/4.png", w: 200, h: 100 },
+  { name: "Dosti Westcounty", logo: "/img/logo/5.png", w: 200, h: 100 },
+  { name: "Glopetra", logo: "/img/logo/6.png", w: 200, h: 100 },
+  { name: "Glamacious", logo: "/img/logo/7.png", w: 200, h: 100 },
+  // Added Dec 2026 (supplied by Code Palette).
+  // TODO(content): confirm the brand names for "7A" and "Est. 1965" (no readable name in the artwork).
+  { ...c("7A", "7a", 88, 84), named: false },
+  c("AceLabs", "acelabs", 97, 28),
+  c("Asmeeta Texpa", "asmeeta-texpa", 100, 57),
+  c("Central Star", "central-star", 101, 34, "light"),
+  c("Biluma", "biluma", 102, 24),
+  c("Bharat Vedica", "bharat-vedica", 98, 35),
+  { ...c("Est. 1965", "monogram-1965", 68, 85), named: false },
+  c("Auto Hangar", "auto-hangar", 100, 15, "faint"),
+  c("AMG", "amg", 104, 11),
+  c("Benzac", "benzac", 98, 21),
+  c("Creative Eye", "creative-eye", 101, 33, "light"),
+  c("Huntsman", "huntsman", 100, 17),
+  c("Fine Color Jewels", "fine-color-jewels", 100, 43),
+  c("Karishma", "karishma", 102, 35),
+  c("Just In Time", "just-in-time", 102, 20),
+  c("Khelo Fantasy Live", "khelo-fantasy-live", 98, 40),
+  c("Earthy Staples", "earthy-staples", 48, 71),
+  c("GreatWhite Electricals", "greatwhite", 92, 18),
+  c("Connplex Cinemas", "connplex", 70, 71),
+  c("Kolkata Rolls", "kolkata-rolls", 103, 50),
+  c("Prime Nuts", "prime-nuts", 72, 53),
+  c("Versatile Realtors", "versatile-realtors", 100, 45),
+  c("VIP", "vip", 96, 73, "light"),
+  c("Porta Finestra", "porta-finestra", 102, 25, "faint"),
+  c("Viopatch", "viopatch", 104, 23, "light"),
+  c("Olivia", "olivia", 94, 42),
 ];
 
 export const sectors = ["D2C", "Manufacturing", "Real estate", "Healthcare", "Film"];

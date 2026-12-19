@@ -10,7 +10,7 @@ export default function NotFound() {
       <div className="shell">
         <p className="label mb-8">Error 404 — swatch not found</p>
         <h1 className="font-display text-mega">
-          Off the <span className="font-accent text-signal">palette.</span>
+          Off the <span className="font-accent text-signal-deep">palette.</span>
         </h1>
         <p className="text-lead mt-8 max-w-xl">The page you are looking for has moved or never existed. Let&rsquo;s get you back to something colourful.</p>
         <div className="mt-10 flex flex-wrap gap-3">

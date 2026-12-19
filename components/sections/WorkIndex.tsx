@@ -2,16 +2,46 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { clients, inks, inkOrder } from "@/lib/site";
+import { clients as allClients, inks, inkOrder } from "@/lib/site";
+
+// Unconfirmed names stay out of the typographic wall (their logos still appear on /works).
+const clients = allClients.filter((c) => c.named !== false);
 
 /**
- * Client names set as one continuous typographic wall. On fine pointers,
- * hovering a name floats its logo on an ink card beside the cursor.
+ * Client names set as one continuous typographic wall.
+ * - Fine pointers: hovering a name floats its logo on an ink card beside the cursor.
+ * - Touch: tapping a name pops the same card at the tap point, then it tucks away
+ *   after a moment or as soon as you scroll.
  */
 export function WorkIndex() {
   const [active, setActive] = useState<number | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const pos = useRef({ x: 0, y: 0, cx: 0, cy: 0, raf: 0 });
+  const hideTimer = useRef(0);
+
+  // Touch: hide the card when the page scrolls.
+  useEffect(() => {
+    const onScroll = () => setActive((a) => (a !== null && !window.matchMedia("(hover: hover)").matches ? null : a));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(hideTimer.current);
+    };
+  }, []);
+
+  const onTap = (e: React.PointerEvent, i: number) => {
+    if (e.pointerType === "mouse") return;
+    const el = previewRef.current;
+    if (el) {
+      const x = Math.min(Math.max(e.clientX - 128, 12), window.innerWidth - 268);
+      const y = Math.min(Math.max(e.clientY - 200, 12), window.innerHeight - 190);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+    setActive(i);
+    navigator.vibrate?.(8);
+    window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setActive(null), 2200);
+  };
 
   useEffect(() => {
     const el = previewRef.current;
@@ -40,10 +70,19 @@ export function WorkIndex() {
 
   return (
     <>
-      <p className="work-wall font-display text-[clamp(2.2rem,6.4vw,7rem)] leading-[0.95]" onPointerLeave={() => setActive(null)}>
+      <p
+        className="work-wall font-display text-[clamp(1.9rem,4.6vw,5rem)] leading-[0.98]"
+        data-active={active !== null}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+      >
         {clients.map((c, i) => (
           <span key={c.name}>
-            <span className="work-name inline cursor-default" onPointerEnter={() => setActive(i)}>
+            <span
+              className="work-name inline cursor-default select-none"
+              data-on={active === i}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+              onPointerUp={(e) => onTap(e, i)}
+            >
               {c.name}
             </span>
             {i < clients.length - 1 && (
@@ -52,10 +91,10 @@ export function WorkIndex() {
           </span>
         ))}
       </p>
-      <div ref={previewRef} className="work-preview hidden md:block" data-visible={current !== null} aria-hidden="true">
+      <div ref={previewRef} className="work-preview" data-visible={current !== null} aria-hidden="true">
         <div className="work-preview-card flex h-44 w-64 flex-col justify-between rounded-sm p-3 shadow-2xl" style={{ background: ink.hex, color: ink.on }}>
-          <span className="label">{ink.code}</span>
-          <div className="relative mx-auto h-20 w-44 rounded-sm bg-paper p-2">
+          <span className="label">Client</span>
+          <div className={`relative mx-auto h-20 w-44 rounded-sm p-2 ${current?.tone === "light" ? "bg-ink" : "bg-paper"}`}>
             {current && <Image src={current.logo} alt="" fill sizes="176px" className="object-contain p-2" />}
           </div>
           <span className="label truncate">{current?.name ?? ""}</span>

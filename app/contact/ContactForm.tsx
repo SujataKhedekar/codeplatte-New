@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { inks, services, site } from "@/lib/site";
 import { track } from "@/lib/track";
@@ -9,6 +9,16 @@ type Status = "idle" | "sending" | "done" | "error";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Quick-start links (e.g. /contact?interest=Web%20%26%20Technology) pre-tick an interest.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).getAll("interest");
+    if (!wanted.length || !formRef.current) return;
+    formRef.current.querySelectorAll<HTMLInputElement>('input[name="interests"]').forEach((input) => {
+      if (wanted.includes(input.value)) input.checked = true;
+    });
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,7 +52,7 @@ export function ContactForm() {
           <span className="chip" style={{ ["--chip" as string]: inks.volt.hex } as React.CSSProperties} aria-hidden="true" /> Message received
         </p>
         <p className="font-display text-huge">
-          Done! <span className="font-accent text-signal">Thank you.</span>
+          Done! <span className="font-accent text-signal-deep">Thank you.</span>
         </p>
         <p className="text-lead mt-6 max-w-lg">Thanks for your message. We&rsquo;ll get back as soon as possible.</p>
         <button type="button" onClick={() => setStatus("idle")} className="label link-u mt-10 self-start py-1">
@@ -53,7 +63,7 @@ export function ContactForm() {
   }
 
   return (
-    <form id="contact-form" onSubmit={onSubmit} className="grid gap-8" aria-describedby="form-note">
+    <form id="contact-form" ref={formRef} onSubmit={onSubmit} className="grid gap-8" aria-describedby="form-note">
       <fieldset>
         <legend className="label mb-4 text-mute">I&rsquo;m interested in</legend>
         <div className="flex flex-wrap gap-2">
@@ -110,7 +120,7 @@ export function ContactForm() {
           <ArrowUpRight className="btn-arrow size-4" aria-hidden="true" />
         </button>
       </div>
-      <p role="alert" aria-live="assertive" className="min-h-6 text-signal">
+      <p role="alert" aria-live="assertive" className="min-h-6 font-medium text-signal-deep">
         {status === "error" && (
           <>
             Ooops! Something went wrong. Please try again, or email us at{" "}

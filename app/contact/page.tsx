@@ -27,24 +27,24 @@ export default function ContactPage() {
           extra: [{ "@type": "ContactPage", "@id": `${site.url}/contact#contactpage`, url: `${site.url}/contact`, about: { "@id": `${site.url}/#organization` } }],
         })}
       />
-      <section className="pt-[calc(var(--header-h)+3rem)] pb-24 md:pt-[calc(var(--header-h)+5rem)] md:pb-36">
+      <section className="pt-[calc(var(--header-h)+2rem)] pb-24 md:pt-[calc(var(--header-h)+3rem)] md:pb-32">
         <div className="shell">
-          <SectionLabel index="CP—C1" className="mb-8 md:mb-12">
+          <SectionLabel className="mb-6 md:mb-8">
             Contact
           </SectionLabel>
           <Rise
             as="h1"
             onView={false}
-            className="font-display text-giant"
+            className="font-display text-huge"
             lines={[
               "Let's talk",
               <>
-                about your <span className="font-accent text-signal">project.</span>
+                about your <span className="font-accent text-signal-deep">project.</span>
               </>,
             ]}
           />
 
-          <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-12">
+          <div className="mt-10 grid gap-14 md:mt-14 lg:grid-cols-12">
             <div className="lg:col-span-7" data-reveal style={{ ["--d" as string]: 400 } as React.CSSProperties}>
               <ContactForm />
             </div>

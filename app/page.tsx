@@ -6,7 +6,6 @@ import { Manifesto } from "@/components/home/Manifesto";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { WorkSection } from "@/components/home/WorkSection";
 import { ProcessTrack } from "@/components/sections/ProcessTrack";
-import { Principles } from "@/components/sections/Principles";
 import { FinalCta } from "@/components/sections/FinalCta";
 
 const title = `${site.name} | ${site.tagline}`;
@@ -26,7 +25,6 @@ export default function HomePage() {
       <ServicesSection />
       <WorkSection />
       <ProcessTrack />
-      <Principles />
       <FinalCta />
     </>
   );

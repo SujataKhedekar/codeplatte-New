@@ -1,14 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { approach, inks, inkOrder, services, site, values } from "@/lib/site";
+import { inks, inkOrder, services, site, values } from "@/lib/site";
 import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Rise } from "@/components/ui/Rise";
 import { ScrubText, Words } from "@/components/home/ScrubText";
 import { ProcessTrack } from "@/components/sections/ProcessTrack";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { Principles } from "@/components/sections/Principles";
 
 const description =
   "Code Palette is a creative digital agency in Mumbai specialising in innovative design and cutting-edge development. Meet the studio, our approach and our values.";
@@ -20,14 +19,11 @@ export default function AboutPage() {
     <>
       <JsonLd data={webPageJsonLd({ path: "/about-us", name: "About Us", description, crumbs: [{ name: "About Us", path: "/about-us" }] })} />
       <PageHero
-        index="CP—A1"
         label="The studio"
         lines={[
           "A studio for",
           "brands that",
-          <>
-            <span className="font-accent text-signal">refuse</span> to blend in.
-          </>,
+          <span key="c" className="text-signal-deep">refuse to blend in.</span>,
         ]}
         intro={
           <p>
@@ -52,7 +48,7 @@ export default function AboutPage() {
       <section aria-labelledby="story-title" className="grain bg-ink py-24 text-paper md:py-40">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-3">
-            <SectionLabel index="CP—A2" ink="iris" className="text-paper/70">
+            <SectionLabel ink="iris" className="text-paper/70">
               Approach &amp; philosophy
             </SectionLabel>
             <h2 id="story-title" className="sr-only">
@@ -78,7 +74,7 @@ export default function AboutPage() {
                 ["Mastership", "Craft in the details: pixel-perfect, tested, and looked after after launch."],
               ].map(([k, v], i) => (
                 <div key={k} data-reveal style={{ ["--d" as string]: i * 120 } as React.CSSProperties}>
-                  <p className="label mb-3 text-paper/50">0{i + 1}</p>
+                  <p className="label mb-3 text-paper/65">0{i + 1}</p>
                   <h3 className="font-display-wide mb-2 text-2xl text-paper">{k}</h3>
                   <p>{v}</p>
                 </div>
@@ -91,7 +87,7 @@ export default function AboutPage() {
       {/* Values */}
       <section aria-labelledby="values-title" className="py-24 md:py-36">
         <div className="shell">
-          <SectionLabel index="CP—A3" ink="volt" className="mb-10">
+          <SectionLabel ink="volt" className="mb-10">
             What drives us
           </SectionLabel>
           <h2 id="values-title" className="sr-only">
@@ -103,15 +99,16 @@ export default function AboutPage() {
               return (
                 <li
                   key={v}
+                  data-focus
                   className="group flex items-baseline gap-[0.28em]"
                   data-reveal
                   style={{ ["--d" as string]: i * 70, ["--ink" as string]: ink.hex, ["--on" as string]: ink.on } as React.CSSProperties}
                 >
-                  <span className="relative isolate inline-block transition-colors duration-500 group-hover:text-[var(--on)]">
+                  <span className="relative isolate inline-block transition-colors duration-500 group-hover:text-[var(--on)] group-[.is-focus]:text-[var(--on)]">
                     {/* Ink highlight sweeps in behind the word */}
                     <span
                       aria-hidden="true"
-                      className="absolute -inset-x-[0.08em] top-[0.06em] bottom-[0.02em] -z-10 origin-right scale-x-0 bg-[var(--ink)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:origin-left group-hover:scale-x-100"
+                      className="absolute -inset-x-[0.08em] top-[0.06em] bottom-[0.02em] -z-10 origin-right scale-x-0 bg-[var(--ink)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:origin-left group-[.is-focus]:origin-left group-hover:scale-x-100 group-[.is-focus]:scale-x-100"
                     />
                     {v}
                   </span>
@@ -125,31 +122,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Approach */}
-      <section aria-labelledby="approach-title" className="border-t border-ink/15 py-24 md:py-36">
-        <div className="shell">
-          <div className="mb-14 grid gap-8 md:mb-20 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <SectionLabel index="CP—A4" className="mb-8">
-                Our standards
-              </SectionLabel>
-              <Rise id="approach-title" className="font-display text-huge" lines={["How we hold", <>ourselves <span className="font-accent text-signal">to account.</span></>]} />
-            </div>
-          </div>
-          <ol>
-            {approach.map((a, i) => (
-              <li key={a.title} className="group grid items-center gap-6 border-t border-ink/15 py-8 md:grid-cols-12 md:py-10" data-reveal>
-                <span className="label text-mute md:col-span-1">0{i + 1}</span>
-                <div className="relative size-20 md:col-span-2 md:size-28">
-                  <Image src={a.image} alt="" width={210} height={210} className="size-full object-contain transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-12 group-hover:scale-110" />
-                </div>
-                <h3 className="font-display text-[clamp(2.2rem,4.6vw,4.6rem)] md:col-span-4">{a.title}</h3>
-                <p className="max-w-lg text-lg leading-snug text-ink/75 md:col-span-5">{a.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* Principles (replaces the generic "standards" list) */}
+      <Principles />
 
       {/* Disciplines */}
       <section aria-labelledby="disciplines-title" className="pb-24 md:pb-36">
@@ -162,12 +136,13 @@ export default function AboutPage() {
               <li key={s.slug}>
                 <Link
                   href={`/services#${s.slug}`}
-                  className="group flex h-full min-h-56 flex-col justify-between bg-paper p-5 transition-colors duration-500 hover:bg-[var(--ink)] hover:text-[var(--on)]"
+                  data-focus
+                  className="group flex h-full min-h-56 flex-col justify-between bg-paper p-5 transition-colors duration-500 hover:bg-[var(--ink)] hover:text-[var(--on)] [&.is-focus]:bg-[var(--ink)] [&.is-focus]:text-[var(--on)]"
                   style={{ ["--ink" as string]: inks[s.ink].hex, ["--on" as string]: inks[s.ink].on } as React.CSSProperties}
                 >
                   <span className="label flex items-center justify-between">
-                    {inks[s.ink].code}
-                    <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
+                    {String(services.indexOf(s) + 1).padStart(2, "0")}
+                    <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45 group-[.is-focus]:rotate-45" aria-hidden="true" />
                   </span>
                   <span>
                     <span className="font-display block text-4xl">{s.name}</span>

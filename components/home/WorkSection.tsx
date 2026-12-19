@@ -12,10 +12,10 @@ export function WorkSection() {
       <div className="shell">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <SectionLabel index="CP—03" ink="volt" className="mb-8">
+            <SectionLabel ink="volt" className="mb-8">
               Selected clients
             </SectionLabel>
-            <Rise id="work-title" className="font-display text-giant" lines={["Brands we've", <>built <span className="font-accent text-signal">for.</span></>]} />
+            <Rise id="work-title" className="font-display text-giant" lines={["Brands we've", <>built <span className="font-accent text-signal-deep">for.</span></>]} />
           </div>
           <div className="md:col-span-4 md:col-start-9" data-reveal>
             <p className="text-lg leading-snug">

@@ -1,3 +1,4 @@
+import { inks, inkOrder } from "@/lib/site";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Rise } from "@/components/ui/Rise";
 import { ServicesPalette } from "./ServicesPalette";
@@ -7,7 +8,7 @@ export function ServicesSection() {
     <section aria-labelledby="services-title" className="grain relative bg-ink pt-24 text-paper md:pt-36">
       <div className="shell mb-14 grid gap-8 md:mb-20 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <SectionLabel index="CP—02" ink="iris" className="mb-8 text-paper/70">
+          <SectionLabel ink="iris" className="mb-8 text-paper/70">
             What we do
           </SectionLabel>
           <Rise
@@ -15,9 +16,14 @@ export function ServicesSection() {
             className="font-display text-giant"
             lines={[
               "Four inks.",
-              <>
-                One <span className="font-accent text-volt">palette.</span>
-              </>,
+              <span key="b" className="inline-flex items-baseline gap-[0.16em]">
+                One palette
+                <span className="inline-flex gap-[0.07em]" aria-hidden="true">
+                  {inkOrder.map((k) => (
+                    <span key={k} className="inline-block size-[0.16em] rounded-full" style={{ background: inks[k].hex }} />
+                  ))}
+                </span>
+              </span>,
             ]}
           />
         </div>

@@ -126,10 +126,11 @@ export function Header() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/contact"
-              className={`btn-ink hidden py-3 sm:inline-flex ${open ? "on-dark" : ""}`}
+              className={`btn-ink gap-2 px-4 py-2.5 text-sm sm:gap-3 sm:px-6 sm:py-3 sm:text-[0.95rem] ${open ? "on-dark" : ""}`}
               tabIndex={open ? -1 : undefined}
             >
-              <span>Start a project</span>
+              <span className="sm:hidden">Let&rsquo;s talk</span>
+              <span className="hidden sm:inline">Start a project</span>
               <ArrowUpRight className="btn-arrow size-4" aria-hidden="true" />
             </Link>
             <button
@@ -180,7 +181,7 @@ export function Header() {
                         aria-current={pathname === item.href ? "page" : undefined}
                         tabIndex={open ? undefined : -1}
                       >
-                        <span className="menu-num label w-10 shrink-0 text-paper/50">0{i + 1}</span>
+                        <span className="menu-num label w-10 shrink-0 text-paper/65">0{i + 1}</span>
                         <span className="menu-word font-display text-[clamp(3rem,9.5vw,8.5rem)]">{item.label}</span>
                       </Link>
                     </li>
@@ -192,7 +193,7 @@ export function Header() {
             <aside className="flex flex-col justify-end gap-10 lg:col-span-4 lg:pb-4">
               <div className="menu-item" style={{ ["--i" as string]: 5 } as React.CSSProperties}>
                 <div>
-                  <p className="label mb-3 text-paper/50">New project?</p>
+                  <p className="label mb-3 text-paper/65">New project?</p>
                   <a href={`mailto:${site.email}`} className="link-u text-2xl tracking-tight md:text-3xl" tabIndex={open ? undefined : -1}>
                     {site.email}
                   </a>
@@ -200,7 +201,7 @@ export function Header() {
               </div>
               <div className="menu-item" style={{ ["--i" as string]: 6 } as React.CSSProperties}>
                 <div>
-                  <p className="label mb-3 text-paper/50">Studio</p>
+                  <p className="label mb-3 text-paper/65">Studio</p>
                   <p className="text-lg text-paper/80">
                     {site.address.locality}, {site.address.region}
                     <br />

@@ -7,7 +7,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
   return (
     <section className="pt-[calc(var(--header-h)+3rem)] pb-24 md:pt-[calc(var(--header-h)+5rem)] md:pb-36">
       <div className="shell">
-        <SectionLabel index="CP—L" ink="cobalt" className="mb-8">
+        <SectionLabel ink="cobalt" className="mb-8">
           Legal
         </SectionLabel>
         <Rise as="h1" onView={false} className="font-display text-huge max-w-5xl" lines={[title]} />

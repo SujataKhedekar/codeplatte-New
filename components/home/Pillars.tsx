@@ -104,10 +104,10 @@ export function Pillars({ pillars }: { pillars: Pillar[] }) {
                 aria-hidden="true"
                 className={`absolute -top-px left-0 h-[3px] w-full origin-left scale-x-0 bg-[var(--ink)] transition-transform duration-700 ${ease} group-data-[active=true]:scale-x-100`}
               />
-              <div className="grid grid-cols-[2.75rem_1fr] gap-x-4 transition-opacity duration-500 md:grid-cols-[5rem_1fr] md:gap-x-6 md:opacity-35 md:group-data-[active=true]:opacity-100">
+              <div className="grid grid-cols-[2.75rem_1fr] gap-x-4 md:grid-cols-[5rem_1fr] md:gap-x-6">
                 <span
                   aria-hidden="true"
-                  className="font-display text-[clamp(3.5rem,6vw,6rem)] leading-[0.8] text-[var(--ink)]"
+                  className="font-display text-[clamp(3.5rem,6vw,6rem)] leading-[0.8] text-[var(--ink)] transition-opacity duration-500 md:opacity-30 md:group-data-[active=true]:opacity-100"
                 >
                   {i + 1}
                 </span>
@@ -117,7 +117,7 @@ export function Pillars({ pillars }: { pillars: Pillar[] }) {
                     {p.k}
                   </p>
                   <h3
-                    className={`font-display-wide text-[clamp(1.75rem,2.8vw,2.75rem)] transition-transform duration-700 ${ease} md:group-data-[active=true]:translate-x-2`}
+                    className={`font-display-wide text-[clamp(1.75rem,2.8vw,2.75rem)] transition-[transform,color] duration-700 ${ease} md:text-ink/60 md:group-data-[active=true]:translate-x-2 md:group-data-[active=true]:text-ink`}
                   >
                     {p.title}
                   </h3>

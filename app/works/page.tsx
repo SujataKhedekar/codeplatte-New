@@ -4,7 +4,6 @@ import { caseStudies } from "@/lib/case-studies";
 import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { WorkIndex } from "@/components/sections/WorkIndex";
 import { ClientSpecimens } from "@/components/sections/ClientSpecimens";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Button } from "@/components/ui/Button";
@@ -19,14 +18,11 @@ export default function WorksPage() {
     <>
       <JsonLd data={webPageJsonLd({ path: "/works", name: "Our Work", description, crumbs: [{ name: "Our Work", path: "/works" }] })} />
       <PageHero
-        index="CP—W1"
         label="Our work"
         ink="volt"
         lines={[
           "The brands",
-          <>
-            we <span className="font-accent text-signal">build</span> for.
-          </>,
+          "we build for.",
         ]}
         intro={
           <p>
@@ -44,28 +40,32 @@ export default function WorksPage() {
         }
       />
 
-      <section aria-labelledby="index-title" className="border-t border-ink/15 py-20 md:py-28">
+
+      <section aria-labelledby="clients-title" className="border-t border-ink/15 py-20 md:py-28">
         <div className="shell">
-          <h2 id="index-title" className="label mb-10 text-mute">
-            Client index — {"hover a name"}
+          <SectionLabel ink="volt" className="mb-10">
+            Logo archive
+          </SectionLabel>
+          <h2 id="clients-title" className="sr-only">
+            Selected clients
           </h2>
-          <WorkIndex />
+          <ClientSpecimens />
         </div>
       </section>
 
       <section aria-labelledby="cases-title" className="grain bg-ink py-24 text-paper md:py-32">
         <div className="shell">
-          <SectionLabel index="CP—W2" ink="iris" className="mb-8 text-paper/70">
+          <SectionLabel ink="iris" className="mb-8 text-paper/70">
             Case studies
           </SectionLabel>
           {caseStudies.length === 0 ? (
             <div className="grid gap-10 md:grid-cols-12 md:items-end">
-              <h2 id="cases-title" className="font-display text-huge md:col-span-7">
-                Stories in <span className="font-accent text-volt">the making.</span>
+              <h2 id="cases-title" className="font-display-wide text-big md:col-span-7">
+                Case studies are being written with our clients.
               </h2>
               <div className="md:col-span-4 md:col-start-9">
                 <p className="text-lg leading-snug text-paper/75">
-                  Detailed case studies are being written with our clients and will appear here as each one is signed off. Want to see relevant work for your sector? Ask us and we will walk you through it.
+                  Each one will appear here once the client has signed it off. Want to see relevant work for your sector now? Ask, and we will walk you through it on a call.
                 </p>
                 <div className="mt-7">
                   <Button href="/contact" onDark>
@@ -77,7 +77,7 @@ export default function WorksPage() {
           ) : (
             <>
               <h2 id="cases-title" className="font-display text-huge mb-16">
-                Selected <span className="font-accent text-volt">case studies.</span>
+                Selected case studies
               </h2>
               <ol className="grid gap-24">
                 {caseStudies.map((cs, i) => (
@@ -90,16 +90,16 @@ export default function WorksPage() {
                       <h3 className="font-display mt-3 text-5xl">{cs.client}</h3>
                       <dl className="mt-8 grid gap-6">
                         <div>
-                          <dt className="label text-paper/50">Challenge</dt>
+                          <dt className="label text-paper/65">Challenge</dt>
                           <dd className="mt-2 text-lg leading-snug">{cs.challenge}</dd>
                         </div>
                         <div>
-                          <dt className="label text-paper/50">Our solution</dt>
+                          <dt className="label text-paper/65">Our solution</dt>
                           <dd className="mt-2 text-lg leading-snug">{cs.solution}</dd>
                         </div>
                         {cs.results.length > 0 && (
                           <div>
-                            <dt className="label text-paper/50">Results</dt>
+                            <dt className="label text-paper/65">Results</dt>
                             <dd className="mt-3 flex flex-wrap gap-8">
                               {cs.results.map((r) => (
                                 <span key={r.label}>
@@ -122,17 +122,6 @@ export default function WorksPage() {
         </div>
       </section>
 
-      <section aria-labelledby="clients-title" className="py-24 md:py-32">
-        <div className="shell">
-          <SectionLabel index="CP—W3" ink="volt" className="mb-10">
-            Logo archive
-          </SectionLabel>
-          <h2 id="clients-title" className="sr-only">
-            Selected clients
-          </h2>
-          <ClientSpecimens />
-        </div>
-      </section>
 
       <FinalCta />
     </>

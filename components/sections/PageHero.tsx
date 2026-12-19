@@ -5,14 +5,12 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 
 /** Shared editorial opener for inner pages. */
 export function PageHero({
-  index,
   label,
   ink = "signal",
   lines,
   intro,
   aside,
 }: {
-  index: string;
   label: string;
   ink?: InkName;
   lines: ReactNode[];
@@ -22,7 +20,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden pt-[calc(var(--header-h)+3rem)] pb-16 md:pt-[calc(var(--header-h)+5rem)] md:pb-24">
       <div className="shell">
-        <SectionLabel index={index} ink={ink} className="mb-8 md:mb-12">
+        <SectionLabel ink={ink} className="mb-8 md:mb-12">
           {label}
         </SectionLabel>
         <Rise as="h1" onView={false} className="font-display text-giant" lines={lines} />
