@@ -23,19 +23,36 @@ export function Header() {
   }
 
   // Scroll state: solid background after leaving the top, hide on scroll down.
+  // Uses distance travelled in one direction (hysteresis) rather than per-frame
+  // deltas: on phones, momentum scrolling slows to a few px per frame and iOS
+  // rubber-banding reverses direction briefly, which made a per-frame check
+  // toggle the header on and off (flicker).
   useEffect(() => {
+    const THRESHOLD = 60; // px of travel in one direction before hiding/showing
+    const TOP_ZONE = 160; // always visible near the top
     let lastY = window.scrollY;
+    let travel = 0; // + down, − up, reset on direction change
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 24);
-        setHidden(y > 160 && y > lastY + 4);
-        if (y < lastY - 4 || y <= 160) setHidden(false);
-        lastY = y;
         ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const y = window.scrollY;
+        // Ignore overscroll bounce (iOS reports y < 0 or y > max while rubber-banding).
+        if (y < 0 || y > max) return;
+
+        setScrolled(y > 24);
+
+        const delta = y - lastY;
+        lastY = y;
+        if (delta === 0) return;
+        travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+
+        if (y <= TOP_ZONE) setHidden(false);
+        else if (travel > THRESHOLD) setHidden(true);
+        else if (travel < -THRESHOLD) setHidden(false);
       });
     };
     onScroll();
